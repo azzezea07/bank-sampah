@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bank Sampah SMAN 1 Magetan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-blue-50 p-6">
+
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+
+<h2 class="text-2xl font-bold mb-4 text blue-700">
+Bank Sampah SMAN 1 Magetan
+</h2>
+
+No Absen
+<input id="no" class="w-full border p-2 mb-2">
+
+Nama
+<input id="nama" class="w-full border p-2 mb-2">
+
+Kelas
+<input id="kelas" class="w-full border p-2 mb-2">
+
+Berat Sampah (kg)
+<input id="berat" class="w-full border p-2 mb-2">
+
+Harga per Kg
+<input id="harga" class="w-full border p-2 mb-2" value="2000">
+
+<button onclick="kirim()"
+class="bg-green-600 text-white p-2 w-full mt-2">
+SIMPAN
+</button>
+
+<div id="status" class="mt-3 text-center font-bold hidden"></div>
+
+</div>
+
+
+<script>
+
+// ====== GANTI LINK APPS SCRIPT ======
+const URL = "https://script.google.com/macros/s/AKfycbzhEV3zUkDr_Cb_m3wnXl9a20mo5WiScP2rkI7xYucwznzEDbBG0PIPB9xl6lv5uEBqbQ/exec";
+
+
+function kirim(){
+
+  const status = document.getElementById("status");
+  status.classList.remove("hidden");
+  status.innerHTML = "⏳ Mengirim data...";
+
+  let no = noAbsen = document.getElementById("NoAbsen").value;
+  let nama = document.getElementById("Nama").value;
+  let kelas = document.getElementById("Kelas").value;
+  let berat = document.getElementById("Berat").value;
+  let harga = document.getElementById("Harga").value;
+
+  fetch(URL +
+   "?action=simpan" +
+   "&no=" + no +
+   "&nama=" + nama +
+   "&kelas=" + kelas +
+   "&berat=" + berat +
+   "&harga=" + harga)
+
+  .then(r => r.text())
+
+  .then(res => {
+
+    if(res == "BERHASIL"){
+      status.innerHTML =
+      "✅ DATA BERHASIL MASUK KE SPREADSHEET";
+
+      document.getElementById("no").value="";
+      document.getElementById("nama").value="";
+      document.getElementById("kelas").value="";
+      document.getElementById("berat").value="";
+
+    }else{
+      status.innerHTML =
+      "❌ DATA GAGAL MASUK!";
+    }
+
+  })
+
+  .catch(err => {
+    status.innerHTML =
+    "❌ GAGAL TERHUBUNG KE SERVER!";
+  });
+
+}
+
+</script>
+
+</body>
+</html>
